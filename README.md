@@ -1,13 +1,11 @@
 # Integrantes 
-Fábio valença silva
+Fábio valença silva - RA : 2226200069
 
-Guilherme lima
+Guilherme lima - RA :
 
+Nycolas Barbosa - RA : 
 
-
-Nycolas Barbosa
-
-Eduardo pereira
+Eduardo pereira - RA :
 
 
 # Cybertech - Projeto em Infraestrutura Computacional
