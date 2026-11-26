@@ -7,6 +7,8 @@ Guilherme lima
 
 Nycolas Barbosa
 
+Eduardo pereira
+
 
 # Cybertech - Projeto em Infraestrutura Computacional
 # Ramo de atuação 
