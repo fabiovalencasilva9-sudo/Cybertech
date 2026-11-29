@@ -1,79 +1,52 @@
-# Integrantes 
-Daniel Nascimento – RA: 2226201019
+# Projeto de Infraestrutura — Cybertech
 
-Eduardo Pereira – RA: 2226202068
+## Resumo
+Planejamento de infraestrutura para a Cybertech, provedora de Wi-Fi e de infraestrutura corporativa de conectividade, em um prédio único de quatro andares com 50 colaboradores. A solução reúne computadores, servidores, sistemas operacionais, rede e IoT.
 
-Fábio Valença Silva – RA: 2226200069
+**Objetivo:** dimensionar uma infraestrutura de informática com desempenho, segurança, estabilidade, produtividade e possibilidade de expansão.
 
-Guilherme Lima Nascimento – RA: 2226201068
+## A empresa
+| Andar | Setores | Colaboradores |
+|---|---|---|
+| 1º | Atendimento ao Cliente e Central de Suporte | 14 |
+| 2º | Administrativo, Financeiro, RH e Comercial | 12 |
+| 3º | Desenvolvimento e NOC | 16 |
+| 4º | TI (com o datacenter) e Diretoria | 8 |
 
-Nycolas Barboza – RA: 2226200036
+## Arquitetura de Computadores
+Quatro perfis de hardware: PERFIL-OPE (Atendimento, 14), PERFIL-ADM (Administrativo e NOC, 18), PERFIL-ESP (Desenvolvimento e TI, 15) e PERFIL-MOB (Diretoria, 3 notebooks). Todos têm compatibilidade verificada. Há 5 servidores físicos Dell PowerEdge com RAID 1, 10 e 5, dimensionados com nobreak. O orçamento inclui computadores, monitores, servidores e periféricos.
+Resultado: 47 desktops, 3 notebooks e 5 servidores. Detalhes em `02-Arquitetura/`.
 
-Wendell Corbaquini – RA: 232620414
+## Sistemas Operacionais
+Windows 11 Pro 24H2 nas estações e Windows Server 2022 Standard nos servidores, com Active Directory, DNS, DHCP, arquivos, impressão, ERP, banco de dados, backup e monitoramento. Grupos de acesso por departamento com menor privilégio; usuários comuns não recebem permissão administrativa. O plano inclui atualizações, proteção, registros, backup 3-2-1 e restauração.
+Detalhes em `03-Sistemas-Operacionais/`.
 
+## Redes de Computadores
+Rede com 10 VLANs, 5 switches de acesso, 1 switch central e 1 firewall que é o gateway de todas as VLANs. Cada andar tem planta com pontos de rede; a topologia foi desenhada no Packet Tracer e exportada como imagem, sem simulação. O planejamento traz IPv4, portas, Wi-Fi, cabeamento, equipamentos, orçamento e implantação.
+Detalhes em `04-Redes/` (imagens em `04-Redes/imagens/`).
 
+## IoT
+Protótipo no Tinkercad para monitorar a temperatura da sala de servidores: Arduino Uno, TMP36, três LEDs e resistores de 220 Ω. Verde abaixo de 28 °C, amarelo de 28 °C a menos de 32 °C e vermelho a partir de 32 °C. Três testes documentados em `05-IoT/`.
 
-# Cybertech - Projeto em Infraestrutura Computacional
-# Ramo de atuação 
-Provedora de Wifi e infraestrutura corporativa de conectividade.
-# Objetivo
+## Organização
+- `01-Empresa/`: empresa, organograma e tabela-mestra.xlsx
+- `02-Arquitetura/`: perfis, compatibilidade, servidores, RAID, energia e orçamento
+- `03-Sistemas-Operacionais/`: sistemas, serviços, permissões, backup e licenças
+- `04-Redes/`: plantas, topologia, VLANs, IPv4 e equipamentos
+- `05-IoT/`: código, circuito e três testes
+- `07-Referencias/`: fontes consultadas
 
-O objetivo deste projeto é dimensionar uma infraestrutura de informática adequada às necessidades da empresa, garantindo desempenho, segurança, estabilidade, produtividade e possibilidade de expansão.
+## Como consultar
+Comece por `01-Empresa/` e siga as pastas 02 a 05. Em cada uma, abra a planilha ou explicação principal indicada no README da pasta.
 
-# Planta estrutural
-A Cybertech é uma empresa especializada no fornecimento de Wi-Fi e soluções de conectividade corporativa. Atualmente, a empresa opera em uma sede própria estruturada em um prédio de quatro andares, contando com um time de 50 colaboradores distribuídos estrategicamente para garantir eficiência operacional, suporte ágil e governança de alto nível. A organização interna do prédio reflete o fluxo de trabalho e o nível de acesso da operação. 
- 
-1º Andar — Atendimento ao Cliente e Central de Suporte (14 colaboradores): Funciona como a linha de frente da Cybertech. Equipes focadas no relacionamento, triagem, atendimento de chamados de nível 1 e canal direto de comunicação com os clientes.
+## Links técnicos
+Tinkercad: https://www.tinkercad.com/things/9WFmHdybF5z-monitor-de-temperatura-para-sala-dos-servidores
 
- 
- 2º Andar — Administrativo, Financeiro, RH e Comercial (12 colaboradores): Concentra a inteligência de negócios e a gestão corporativa da empresa, abrangendo vendas, contratação de novos projetos, faturamento e gestão de pessoas.
+## Ferramentas
+Excel, Word, Draw.io, Packet Tracer, Tinkercad e GitHub.
 
-3.º Andar — NOC e Desenvolvimento (12 colaboradores): É o coração operacional técnico da empresa. O NOC (Network Operations Center) monitora ativamente a estabilidade das redes corporativas dos clientes em tempo real, enquanto o time de desenvolvimento cria e aprimora ferramentas e softwares proprietários.
+## Última atualização
+29/11/2026
 
-4.º Andar — TI, Datacenter e Diretoria (12 colaboradores): Abriga a infraestrutura crítica e o comando estratégico da Cybertech. Reúne o Datacenter principal, a equipe de TI interna encarregada da segurança da informação e a Diretoria Executiva responsável pela tomada de decisões. Essa distribuição permite organizar a rede Wi-Fi e a infraestrutura de TI da própria Cybertech com segmentação por níveis de acesso (VLANs distintas para cada andar), garantindo máxima segurança para o Datacenter e o NOC.
-
-# Redes
-1 -  Configuração dos computadores
-
-CPU	Intel Core i5	Intel Core i5	Intel Core i7
-Placa-mãe	Compatível com LGA1700	Compatível com LGA1700	Compatível com LGA1700
-RAM	16 GB DDR5	16 GB DDR5	32 GB DDR5
-Armazenamento	SSD NVMe 512 GB	SSD NVMe 512 GB	SSD NVMe 1 TB
-GPU	Integrada	Integrada	Dedicada, quando necessária
-Rede	Gigabit Ethernet	Gigabit Ethernet	Gigabit Ethernet
-Monitor	24 polegadas	24 polegadas	27 polegadas
-Periféricos	Teclado e mouse	Teclado e mouse	Teclado e mouse
-Fonte	400 W	400 W	550 W
-Gabinete	Torre ou compacto	Torre ou compacto	Torre com ventilação adequada
-
-2 - Compatibilidade dos componentes
-
-- Soquete: processador e placa-mãe deverão utilizar o mesmo padrão LGA1700.
-- Chipset: placa-mãe com chipset compatível com o processador escolhido.
-- Memória: utilização de módulos DDR5 em placas com suporte DDR5.
-- Armazenamento: SSD NVMe conectado à interface M.2 PCIe.
-- Placa de vídeo: utilização de slot PCIe x16 quando necessária.
-- Potência: fonte dimensionada para suportar todos os componentes.
-- Gabinete: dimensões adequadas para placa-mãe, fonte e placa de vídeo.
-- Expansão: possibilidade de aumentar memória RAM e armazenamento futuramente.
-
-  
-3 - Servidores da Cybertech
-Servidor de arquivos	Armazenamento e compartilhamento de documentos	Xeon, 32 GB RAM, SSD e discos RAID
-Servidor de aplicações	Sistemas internos e aplicações corporativas	Xeon, 32 a 64 GB RAM, SSD NVMe
-Servidor de monitoramento	Monitoramento da rede e equipamentos	Xeon ou Core i7, 32 GB RAM
-Servidor de backup	Cópias de segurança dos dados	32 GB RAM, discos em RAID 6
-
-Infraestrutura complementar:
-- RAID 1 para redundância do sistema.
-- RAID 6 para armazenamento com tolerância à falha de até dois discos.
-- Interfaces de rede Gigabit ou 10 Gigabit, conforme a demanda.
-- Fontes redundantes nos servidores que suportarem esse recurso.
-- Nobreak senoidal para proteção contra quedas de energia.
-- Rotina de backup externo para recuperação de dados.
-
-
-
-
-
-
+## Privacidade
+Este repositório não contém nomes de integrantes, RAs, e-mails, Word ou PDF identificado.
