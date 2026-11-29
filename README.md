@@ -1,11 +1,11 @@
 # Integrantes 
-Fábio Valença Silva - RA : 2226200069
+Daniel Nascimento – RA: 2226201019
+Eduardo Pereira – RA: 2226202068
+Fábio Valença Silva – RA: 2226200069
+Guilherme Lima Nascimento – RA: 2226201068
+Nycolas Barboza – RA: 2226200036
+Wendell Corbaquini – RA: 232620414
 
-Guilherme Lima Nascimento - RA : 2226201068
-
-Nycolas Barbosa - RA : 
-
-Eduardo Pereira - RA : 2226202068
 
 
 # Cybertech - Projeto em Infraestrutura Computacional
