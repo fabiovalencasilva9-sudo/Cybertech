@@ -50,5 +50,3 @@ O código completo está em [`codigo.ino`](codigo.ino).
 | Crítico | 35 °C | Somente LED vermelho aceso | 35,04 °C – LED vermelho | Aprovado |
 
 **Observação:** alguns dos valores que aparecem no Monitor Serial não são redondos porque o Arduino lê números inteiros de 0 a 1023, e a conversão para graus Celsius nem sempre resulta em um valor redondo.
-
-os três testes: em cada faixa de temperatura acendeu o LED correto e o Monitor Serial mostrou a temperatura calculada.
